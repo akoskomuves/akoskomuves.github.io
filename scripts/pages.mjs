@@ -1,6 +1,10 @@
 // Every generated page except the homepage. Imported by build.mjs.
 import { APPS, OSS, GROUPS, STATUS, SITE, EMAIL, UPDATED, appStoreUrl } from './data.mjs';
 import { page, esc, abs, ORG, PERSON, breadcrumbs, supportHref } from './layout.mjs';
+import { t } from './site.mjs';
+import { KIND_HU, APPS_HU, OSS_HU } from './content-hu.mjs';
+import { rowsHtml } from './pages-studio.mjs';
+export { appsPage, workPage, websitesPage, aboutPage, contactPage, PREVIOUSLY, PILLARS, CLIENT_CASE, rowsHtml, LEGAL_MISSING } from './pages-studio.mjs';
 
 const UPDATED_HUMAN = new Date(UPDATED + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 export { UPDATED_HUMAN };
@@ -33,7 +37,9 @@ export function clip(text, max) {
 export const hubHref = (a) => (a.hub === 'none' ? a.url : `/${a.slug}/`);
 export const iconImg = (a, size = 56) =>
   `<span class="icon" style="--s:${size}px"><img src="/img/apps/${a.slug}.webp" alt="" width="${size}" height="${size}"${size >= 88 ? "" : " loading=\"lazy\""} decoding="async"></span>`;
-export const chips = (a) => `<ul class="chips" aria-label="Category and platforms"><li class="chip">${esc(a.kind)}</li>${a.platforms.map((p) => `<li class="chip">${esc(p)}</li>`).join('')}</ul>`;
+export const kindOf = (a, lang = 'en') => (lang === 'hu' && KIND_HU[a.kind]) || a.kind;
+export const taglineOf = (a, lang = 'en') => (lang === 'hu' && (APPS_HU[a.slug] || OSS_HU[a.slug])?.tagline) || a.tagline;
+export const chips = (a, lang = 'en') => `<ul class="chips" aria-label="${lang === 'hu' ? 'Kategória és platformok' : 'Category and platforms'}"><li class="chip">${esc(kindOf(a, lang))}</li>${a.platforms.map((p) => `<li class="chip">${esc(p)}</li>`).join('')}</ul>`;
 const supportOf = (a) => a.support || `mailto:${EMAIL}?subject=${encodeURIComponent(a.name + ' support')}`;
 const platformAttr = (a) => a.platforms.map((p) => ({ iOS: 'iphone', iPadOS: 'iphone', watchOS: 'iphone', macOS: 'mac', Web: 'web', Android: 'android', MCP: 'mcp', 'Claude Code skill': 'mcp', 'Agent skills': 'mcp' }[p])).filter(Boolean).join(' ');
 const storeBadge = (a, ct) => `<a class="store-badge" href="${esc(appStoreUrl(a.appStoreId, ct))}">
@@ -43,30 +49,31 @@ export const phone = (a, eager = false) => a.shot
   ? `<div class="phone"><img src="/img/shots/${a.shot}.webp" alt="${esc(a.shotAlt)}" width="480" height="1043"${eager ? '' : ' loading="lazy"'} decoding="async"></div>` : '';
 
 // App card used on /apps/ (and the homepage long tail).
-export function appCard(a, ct = 'studio-apps') {
+export function appCard(a, ct = 'studio-apps', lang = 'en') {
   const ext = /^https?:/.test(a.url);
+  const hu = lang === 'hu' ? ' hreflang="en"' : '';
   const links = [
     ext && a.hub !== 'none' ? `<a href="${esc(a.url)}">${esc(a.urlLabel)}</a>` : '',
     a.appStoreId && !a.externalStore ? `<a href="${esc(appStoreUrl(a.appStoreId, ct))}">App Store</a>` : '',
     a.externalStore ? `<a href="${esc(a.url)}">App Store</a>` : '',
     a.play ? `<a href="${esc(a.play)}">Google Play</a>` : '',
-    a.status !== 'archived' ? `<a href="${esc(supportHref(a))}">Support</a>` : '',
-    a.privacy ? `<a href="${esc(a.privacy)}">Privacy</a>` : '',
+    a.status !== 'archived' ? `<a href="${esc(supportHref(a))}">${esc(t(lang, 'link.support'))}</a>` : '',
+    a.privacy ? `<a href="${esc(a.privacy)}">${esc(t(lang, 'link.privacy'))}</a>` : '',
   ].filter(Boolean).join('');
   return `<article class="card reveal" id="app-${a.slug}" data-slug="${a.slug}" data-platforms="${platformAttr(a)}" data-status="${a.status}">
-  <div class="card-top">${iconImg(a)}<div><h3><a href="${esc(hubHref(a))}">${esc(a.name)}</a></h3></div></div>
-  ${chips(a)}
-  <p class="tag">${esc(a.tagline)}</p>
+  <div class="card-top">${iconImg(a)}<div><h3><a href="${esc(hubHref(a))}"${a.hub === 'none' ? '' : hu}>${esc(a.name)}</a></h3></div></div>
+  ${chips(a, lang)}
+  <p class="tag">${esc(taglineOf(a, lang))}</p>
   <p class="links">${links}</p>
 </article>`;
 }
 
-export function ossCard(o) {
+export function ossCard(o, lang = 'en') {
   const links = o.links.map(([l, u]) => `<a href="${esc(u)}">${esc(l)}</a>`).join('');
   return `<article class="card reveal" id="app-${o.slug}" data-slug="${o.slug}" data-platforms="mcp" data-status="${o.status}">
-  <div class="card-top"><span class="icon icon-oss" aria-hidden="true">{ }</span><div><h3><a href="/open-source/#${o.slug}">${esc(o.name)}</a></h3></div></div>
-  <ul class="chips"><li class="chip">Open source</li><li class="chip">${esc(o.platforms[0])}</li><li class="chip">${esc(o.license)}</li></ul>
-  <p class="tag">${esc(o.tagline)}</p>
+  <div class="card-top"><span class="icon icon-oss" aria-hidden="true">{ }</span><div><h3><a href="/open-source/#${o.slug}"${lang === 'hu' ? ' hreflang="en"' : ''}>${esc(o.name)}</a></h3></div></div>
+  <ul class="chips"><li class="chip">${lang === 'hu' ? 'Nyílt forráskód' : 'Open source'}</li><li class="chip">${esc(o.platforms[0])}</li><li class="chip">${esc(o.license)}</li></ul>
+  <p class="tag">${esc(taglineOf(o, lang))}</p>
   <p class="links">${links}</p>
 </article>`;
 }
@@ -150,140 +157,6 @@ export function hubPage(a) {
   });
 }
 
-// ---------------------------------------------------------------- /apps/
-export function appsPage() {
-  const groups = GROUPS.map((g) => {
-    const items = APPS.filter((a) => a.group === g.id && a.status !== 'archived').map((a) => appCard(a))
-      .concat(g.id === 'dev' ? OSS.map(ossCard) : []);
-    return `<section class="group" data-group="${g.id}" aria-labelledby="g-${g.id}">
-  <h2 id="g-${g.id}" class="h3" style="font-size:1.5rem">${esc(g.name)}</h2>
-  <p class="muted">${esc(g.blurb)}</p>
-  <div class="grid">${items.join('\n')}</div>
-</section>`;
-  }).join('\n');
-  const archived = APPS.filter((a) => a.status === 'archived');
-  const supportList = APPS.filter((a) => a.status !== 'archived').map((a) =>
-    `<li><a class="row" href="${esc(supportHref(a))}">${iconImg(a, 40)}<span><span class="t">${esc(a.name)}</span><br><span class="d">${a.support ? 'Support page' : 'Support details on the app\u2019s page'}</span></span></a></li>`).join('');
-  const filters = [['all', 'All'], ['iphone', 'iPhone & Watch'], ['mac', 'Mac'], ['web', 'Web'], ['android', 'Android'], ['mcp', 'MCP & open source'], ['beta', 'In beta']];
-  const live = APPS.filter((a) => a.status !== 'archived');
-  const body = `<div class="wrap">
-  <section class="page-hero">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Apps</li></ol></nav>
-    <p class="eyebrow accent">Apps</p>
-    <h1>Every app from the studio.</h1>
-    <p class="lede">Tall Poppy Studio makes ${live.length} apps and ${OSS.length} open-source developer tools: maps for anglers and hunters, music training, stock valuation, workouts, photo and camera apps, and tools for building apps with AI. All are made by Akos Komuves in Budapest.</p>
-  </section>
-  <div class="filters" role="group" aria-label="Filter apps">${filters.map(([id, l], i) => `<button type="button" data-filter="${id}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div>
-  <p class="small muted" id="filter-count" aria-live="polite" style="margin:-1rem 0 2rem"></p>
-  ${groups}
-  <section class="group" aria-labelledby="g-earlier" data-group="earlier">
-    <h2 id="g-earlier" class="h3" style="font-size:1.5rem">Earlier</h2>
-    <p class="muted">No longer in active development.</p>
-    <div class="grid">${archived.map((a) => appCard(a)).join('\n')}</div>
-  </section>
-  <section class="section" id="support" aria-labelledby="support-h">
-    <h2 id="support-h">Need help with an app?</h2>
-    <p class="muted" style="margin:.5rem 0 1.5rem">Pick it here. Every app is supported by the person who made it: <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
-    <ul class="list">${supportList}</ul>
-  </section>
-</div>`;
-  const js = `<script>
-(function(){
-  var cards=[].slice.call(document.querySelectorAll('.card[data-slug]'));
-  var groups=[].slice.call(document.querySelectorAll('.group'));
-  var btns=[].slice.call(document.querySelectorAll('[data-filter]'));
-  var count=document.getElementById('filter-count');
-  function apply(f){
-    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-filter')===f))});
-    var n=0;
-    cards.forEach(function(c){
-      var ok=f==='all'||(f==='beta'?c.getAttribute('data-status')==='beta':(' '+c.getAttribute('data-platforms')+' ').indexOf(' '+f+' ')>-1);
-      c.hidden=!ok; if(ok)n++;
-    });
-    groups.forEach(function(g){g.hidden=!g.querySelector('.card:not([hidden])')});
-    count.textContent=f==='all'?'':n+' shown';
-  }
-  btns.forEach(function(b){b.addEventListener('click',function(){
-    var f=b.getAttribute('data-filter');apply(f);
-    try{var u=new URL(location.href);if(f==='all')u.searchParams.delete('platform');else u.searchParams.set('platform',f);history.replaceState(null,'',u)}catch(e){}
-  })});
-  var q;try{q=new URLSearchParams(location.search)}catch(e){q=null}
-  if(q&&q.get('platform')&&document.querySelector('[data-filter="'+q.get('platform').replace(/[^a-z]/g,'')+'"]'))apply(q.get('platform').replace(/[^a-z]/g,''));
-})();
-</script>`;
-  return page({
-    path: '/apps/',
-    title: 'Apps by Tall Poppy Studio: iPhone, Mac, web and MCP',
-    description: `All ${live.length} apps and ${OSS.length} open-source tools from Tall Poppy Studio, with status and platforms: WikiCatch, WikiHunt, NoteHunter, MeritValue, Kufu, Rubin and more.`,
-    og: '/og/apps.png',
-    current: '/apps/',
-    ld: [ORG, breadcrumbs([['Home', '/'], ['Apps', '/apps/']]), {
-      '@type': 'ItemList',
-      name: 'Apps by Tall Poppy Studio',
-      itemListElement: live.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(hubHref(a)), name: a.name })),
-    }],
-    body,
-    extraBody: js,
-  });
-}
-
-// ---------------------------------------------------------------- /work/
-export const PREVIOUSLY = [
-  ['Tier', 'Rider app', 'The first iOS app, built from zero and carried from pre-launch to millions of users as the mobility startup became European market leader. Real-time vehicle location and availability over MapKit, and expansion features across more than ten markets under hyper-growth.'],
-  ['ABC News', 'Australia’s most-read news app', 'Modernised the app that serves millions of daily readers, delivered with the agency Bilue. A server-driven content layout system let the editorial desk reconfigure the app without shipping a release.'],
-  ['Queensland Police Service', 'Officer field app', 'A mission-critical iPad app used daily on the street for infringement recording and person and vehicle searches, delivered with the agency Concentrix Catalyst. High-security and regulated: strict testing, code review and audit standards.'],
-  ['Liven', 'Consumer app & merchant POS', 'The whole mobile surface of a hospitality fintech: the consumer app for discovery, deals and payments, plus the merchant iPad point of sale. Backend integration end to end, with offline resilience.'],
-];
-export const PILLARS = [
-  ['Mobile apps', 'Native iOS and Android, from architecture to store release. Subscriptions, offline data, maps, health and connected hardware. Analytics and growth after launch.'],
-  ['Web platforms', 'Dashboards, admin tools and the backends behind them. Postgres, authentication and roles, data pipelines, reporting.'],
-  ['AI systems', 'Model integration inside real products: document extraction, agent tooling, MCP servers, and the review and planning layer around coding agents. Published open source on npm and GitHub.'],
-];
-export const CLIENT_CASE = {
-  title: 'Spiff',
-  meta: 'Sales-incentive platform',
-  body: 'A sales-incentive platform, built end to end: a mobile app that reads invoices with on-device capture and AI extraction to credit reward points, the backend that runs the points, catalogue and redemption logic, and a web dashboard the client uses to run campaigns and watch performance.',
-  scope: 'Android · iOS · Backend · Web dashboard · AI document extraction',
-};
-export const rowsHtml = (rows) => `<div class="rows">${rows.map(([t, m, b, s]) => `<div class="row2 reveal"><div><h3>${esc(t)}</h3><p class="meta">${esc(m)}</p></div><div><p>${esc(b)}</p>${s ? `<p class="scope">${esc(s)}</p>` : ''}</div></div>`).join('')}</div>`;
-
-export function workPage() {
-  const body = `<div class="wrap">
-  <section class="page-hero">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Work</li></ol></nav>
-    <p class="eyebrow accent">Client work</p>
-    <h1>Software for teams, built end to end.</h1>
-    <p class="lede">Tall Poppy Studio takes on a small number of client projects: native mobile apps, the web platforms behind them, and AI features that have to work in production. The studio’s own apps are the proof of how it builds.</p>
-    <div class="btns" style="margin-top:1.75rem"><a class="btn btn-primary" href="mailto:${EMAIL}?subject=Project%20enquiry">Work with me <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/apps/">See the apps</a></div>
-  </section>
-  <section class="section" aria-labelledby="h-what">
-    <div class="section-head"><h2 id="h-what">What the studio does</h2></div>
-    ${rowsHtml(PILLARS.map(([t, b], i) => [t, String(i + 1).padStart(2, '0'), b]))}
-  </section>
-  <section class="section" aria-labelledby="h-now">
-    <div class="section-head"><h2 id="h-now">Current client work</h2></div>
-    ${rowsHtml([[CLIENT_CASE.title, CLIENT_CASE.meta, CLIENT_CASE.body, CLIENT_CASE.scope]])}
-  </section>
-  <section class="section" aria-labelledby="h-prev">
-    <div class="section-head"><h2 id="h-prev">Previously</h2></div>
-    <p class="muted" style="margin:-1rem 0 1.5rem">Akos shipped with these teams before the studio.</p>
-    ${rowsHtml(PREVIOUSLY)}
-  </section>
-  <section class="section" aria-labelledby="h-contact">
-    <h2 id="h-contact">Start a project</h2>
-    <p class="lede" style="margin-top:.75rem">Write to <a href="mailto:${EMAIL}?subject=Project%20enquiry">${EMAIL}</a> with what you want to build and by when. You will hear back from Akos himself.</p>
-  </section>
-</div>`;
-  return page({
-    path: '/work/', current: '/work/',
-    title: 'Client work: mobile apps, web platforms, AI | Tall Poppy Studio',
-    description: 'Tall Poppy Studio builds native mobile apps, web platforms and production AI features for teams. Current work: Spiff, a sales-incentive platform. Previously: Tier, ABC News, Queensland Police Service, Liven.',
-    og: '/og/work.png',
-    ld: [ORG, PERSON, breadcrumbs([['Home', '/'], ['Work', '/work/']])],
-    body,
-  });
-}
-
 // ---------------------------------------------------------------- /open-source/
 export function ossPage(stats) {
   const items = OSS.map((o) => {
@@ -320,36 +193,6 @@ export function ossPage(stats) {
       codeRepository: (o.links.find(([l]) => l === 'GitHub') || [])[1], license: 'https://opensource.org/licenses/MIT',
       programmingLanguage: o.lang, author: { '@id': `${SITE}/about/#akos` }, publisher: { '@id': `${SITE}/#org` },
     }))],
-    body,
-  });
-}
-
-// ---------------------------------------------------------------- /about/
-export function aboutPage() {
-  const liveStore = APPS.filter((a) => a.appStoreId && !a.externalStore && a.status !== 'archived').length;
-  const body = `<div class="wrap narrow">
-  <section class="page-hero">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">About</li></ol></nav>
-    <p class="eyebrow accent">About</p>
-    <h1>One engineer, a studio name, and a lot of shipped apps.</h1>
-    <p class="lede">Tall Poppy Studio is the independent software studio of Akos Komuves, a software engineer in Budapest, Hungary. It publishes its own apps and builds software for clients.</p>
-  </section>
-  <section class="prose">
-    <h2>Akos</h2>
-    <p>Akos has spent about ten years shipping production software, across mobility, news, public safety, hospitality fintech and developer tools. He built the first iOS app at Tier and carried it from pre-launch to millions of users; worked on the ABC News app with the agency Bilue and on a Queensland Police Service field app with Concentrix Catalyst; and built the consumer app and merchant point of sale at Liven. The details are on the <a href="/work/">work page</a>.</p>
-    <h2>The studio</h2>
-    <p>Today the studio has ${liveStore} apps live on the App Store under Akos’s developer account, a web product in MeritValue, and open-source tools on npm, PyPI and GitHub. Support email for every app goes to <a href="mailto:${EMAIL}">${EMAIL}</a> and is answered by Akos.</p>
-    <p>The work runs with AI coding agents every day, which is why some of the products are tools for that way of working: the <a href="/open-source/">MCP servers</a> let an agent work with App Store Connect and App Store search data.</p>
-    <h2>Get in touch</h2>
-    <p>For a project, write to <a href="mailto:${EMAIL}?subject=Project%20enquiry">${EMAIL}</a>. For help with an app, <a href="/apps/#support">pick it here</a>. Elsewhere: <a href="https://x.com/AkosKomuves">X</a>, <a href="https://github.com/akoskomuves">GitHub</a>, <a href="https://www.linkedin.com/company/tall-poppy-studio/">LinkedIn</a>.</p>
-  </section>
-</div>`;
-  return page({
-    path: '/about/', current: '/about/', ogType: 'profile',
-    title: 'About Akos Komuves and Tall Poppy Studio',
-    description: 'Tall Poppy Studio is the independent software studio of Akos Komuves, a software engineer in Budapest with about ten years of shipping production software, previously at Tier, ABC News, Queensland Police Service and Liven.',
-    og: '/og/about.png',
-    ld: [ORG, PERSON, breadcrumbs([['Home', '/'], ['About', '/about/']]), { '@type': 'AboutPage', url: `${SITE}/about/`, mainEntity: { '@id': `${SITE}/about/#akos` } }],
     body,
   });
 }
@@ -449,19 +292,22 @@ export function llmsTxt(posts = []) {
   const line = (a) => `- [${a.name}](${abs(hubHref(a))}): ${what(a)}. ${STATUS[a.status]}; ${a.platforms.join(', ')}.${/^https?:/.test(a.url) && a.hub !== 'none' ? ` Website: ${a.url}.` : ''}${a.appStoreId ? ` App Store: https://apps.apple.com/app/id${a.appStoreId}.` : ''}`;
   return `# Tall Poppy Studio
 
-> Tall Poppy Studio is an independent software studio in Budapest, Hungary, run by Akos Komuves. It makes native iOS and Mac apps, web products and open-source AI developer tools, and builds software for clients.
+> Tall Poppy Studio is an independent software studio in Budapest, Hungary, run by Akos Komuves. It makes native iOS and Mac apps, web products and open-source AI developer tools, and builds software and websites for clients. The main studio pages are also in Hungarian under /hu/.
 
 Contact: ${EMAIL}. Website: ${SITE}/. Last updated: ${UPDATED}.
 
 ## Key pages
 
 - [Apps](${SITE}/apps/): every app, with status and platforms
-- [Client work](${SITE}/work/): services, current client work (under NDA) and previous teams (Tier, ABC News, Queensland Police Service, Liven)
+- [Client work](${SITE}/work/): services, current client work (Spiff, a sales-incentive platform) and previous teams (Tier, ABC News, Queensland Police Service, Liven)
+- [Websites](${SITE}/websites/): website design and development for businesses and apps; fixed quote after a free call (Hungarian: ${SITE}/hu/weboldal-keszites/)
+- [Contact](${SITE}/contact/): contact and legal details (Hungarian impresszum: ${SITE}/hu/kapcsolat/#impresszum)
 - [Open source](${SITE}/open-source/): MCP servers and agent skills
 - [About](${SITE}/about/): Akos Komuves and the studio
 - [Now](${SITE}/now/): current focus, dated
 - [Press kit](${SITE}/press/): boilerplate, mark, icons
 - [Writing](${SITE}/writing/): notes on building and growing apps with AI agents
+- [Magyarul](${SITE}/hu/): the studio in Hungarian (apps, client work, website building, about, contact)
 
 ## Apps
 

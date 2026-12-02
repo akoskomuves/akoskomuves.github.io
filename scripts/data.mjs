@@ -10,6 +10,32 @@ export const EMAIL = 'akos@tallpoppystudio.com';
 export const PT = '120404971'; // App Store provider token, as in notehunter/campaign.js
 export const UPDATED = '2026-10-13';
 
+// The owner's name in each language (Hungarian puts the family name first)
+// and the impresszum data that Hungarian law (Ekertv. 4. §) requires on a
+// commercial site. Values come from the EV register via the accountant;
+// null means "not confirmed yet" and the build refuses to publish the
+// legal section until every field is filled (see scripts/build.mjs).
+export const OWNER = { en: 'Akos Komuves', hu: 'Kőműves Ákos' };
+// Confirmed by the accountant session 2026-12-02 from the NAV törzsadat
+// report of 2026-06-10. Tall Poppy Studio is a brand of the sole trader.
+// The VAT line is optional on an impresszum and is left off on purpose: it
+// would have to change the day the AAM status ends (2027 limit: 22M Ft).
+// Tax regime (átalányadó etc.) does not belong here either.
+export const LEGAL = {
+  name: 'Kőműves Ákos e.v.',  // as in the EV register, with the required e.v. suffix
+  form: 'egyéni vállalkozó',
+  brand: 'Tall Poppy Studio',
+  seat: '6750 Algyő, Tüskevár utca 13.',
+  regNo: '62399450',     // EV nyilvántartási szám
+  // Historical name, used on Akos's say-so 2026-12-02; check against the EV-register
+  // certificate (NAV Ügyfélportál → Vállalkozói Ügysegéd) and correct if it differs.
+  registry: 'Belügyminisztérium Nyilvántartások Vezetéséért Felelős Helyettes Államtitkárság (Egyéni Vállalkozók Nyilvántartása)',
+  taxNo: '92113073-1-26',
+  euTaxNo: 'HU92113073',
+  email: 'akos@tallpoppystudio.com',
+  host: { name: 'GitHub, Inc.', address: '88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA', contact: 'https://support.github.com/contact' },
+};
+
 export const STATUS = {
   live: 'Live',
   beta: 'Beta',
