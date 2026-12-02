@@ -43,7 +43,7 @@ const iconStrip = (slugs) => `<div class="icons">${slugs.map((s) => `<img src="f
 
 export const CARDS = {
   home: () => page('Native apps and AI tooling.', 'An independent software studio in Budapest, run by Akos Komuves.',
-    iconStrip(['wikicatch', 'notehunter', 'meritvalue', 'kufu', 'wikihunt', 'matchframe', 'kumano'])),
+    iconStrip(['wikicatch', 'notehunter', 'meritvalue', 'kufu', 'wikihunt', 'rubin', 'gaiwan'])),
   apps: () => page('Every app from the studio.', 'iPhone, Mac, web and MCP: maps, music, money, training and developer tools.',
     iconStrip(APPS.filter((a) => a.status !== 'archived').map((a) => a.slug).slice(0, 12))),
   work: () => page('Client work.', 'Mobile apps, web platforms and AI systems, built end to end for teams.'),

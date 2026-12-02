@@ -12,8 +12,6 @@ const WHAT = {
   notehunter: 'an ear training and music theory app for iPhone, iPad and Mac',
   meritvalue: 'a stock valuation service on the web and iPhone that computes intrinsic value from SEC filings',
   kufu: 'a workout tracker for iPhone and Apple Watch that combines gym strength training with calisthenics',
-  matchframe: 'an AI dating photo coach for iPhone',
-  kumano: 'a Mac app that adds a product-management layer to agentic development with Claude Code',
   'invention-capture': 'an iPhone app that turns a spoken description and photos of an invention into a structured invention disclosure, on the device',
   kotone: 'a website for listening to traditional music of Japan and China from public-domain and Creative Commons recordings',
   shrd: 'a taxi-sharing app for iPhone and Android',
@@ -216,7 +214,7 @@ export function appsPage() {
   return page({
     path: '/apps/',
     title: 'Apps by Tall Poppy Studio: iPhone, Mac, web and MCP',
-    description: `All ${live.length} apps and ${OSS.length} open-source tools from Tall Poppy Studio, with status and platforms: WikiCatch, WikiHunt, NoteHunter, MeritValue, Kufu, Matchframe, Kumano and more.`,
+    description: `All ${live.length} apps and ${OSS.length} open-source tools from Tall Poppy Studio, with status and platforms: WikiCatch, WikiHunt, NoteHunter, MeritValue, Kufu, Rubin and more.`,
     og: '/og/apps.png',
     current: '/apps/',
     ld: [ORG, breadcrumbs([['Home', '/'], ['Apps', '/apps/']]), {
@@ -242,9 +240,9 @@ export const PILLARS = [
   ['AI systems', 'Model integration inside real products: document extraction, agent tooling, MCP servers, and the review and planning layer around coding agents. Published open source on npm and GitHub.'],
 ];
 export const CLIENT_CASE = {
-  title: 'Pharmacist rewards platform',
-  meta: 'Pharmaceutical · under NDA',
-  body: 'A sales-incentive product for a pharmaceutical company, built end to end: a pharmacist-facing mobile app that reads invoices with on-device capture and AI extraction to credit reward points, the backend that runs the points, catalogue and redemption logic, and a web dashboard the client uses to run campaigns and watch performance.',
+  title: 'Spiff',
+  meta: 'Sales-incentive platform',
+  body: 'A sales-incentive platform, built end to end: a mobile app that reads invoices with on-device capture and AI extraction to credit reward points, the backend that runs the points, catalogue and redemption logic, and a web dashboard the client uses to run campaigns and watch performance.',
   scope: 'Android · iOS · Backend · Web dashboard · AI document extraction',
 };
 export const rowsHtml = (rows) => `<div class="rows">${rows.map(([t, m, b, s]) => `<div class="row2 reveal"><div><h3>${esc(t)}</h3><p class="meta">${esc(m)}</p></div><div><p>${esc(b)}</p>${s ? `<p class="scope">${esc(s)}</p>` : ''}</div></div>`).join('')}</div>`;
@@ -279,7 +277,7 @@ export function workPage() {
   return page({
     path: '/work/', current: '/work/',
     title: 'Client work: mobile apps, web platforms, AI | Tall Poppy Studio',
-    description: 'Tall Poppy Studio builds native mobile apps, web platforms and production AI features for teams. Current work: a pharmacist rewards platform under NDA. Previously: Tier, ABC News, Queensland Police Service, Liven.',
+    description: 'Tall Poppy Studio builds native mobile apps, web platforms and production AI features for teams. Current work: Spiff, a sales-incentive platform. Previously: Tier, ABC News, Queensland Police Service, Liven.',
     og: '/og/work.png',
     ld: [ORG, PERSON, breadcrumbs([['Home', '/'], ['Work', '/work/']])],
     body,
@@ -340,8 +338,8 @@ export function aboutPage() {
     <h2>Akos</h2>
     <p>Akos has spent about ten years shipping production software, across mobility, news, public safety, hospitality fintech and developer tools. He built the first iOS app at Tier and carried it from pre-launch to millions of users; worked on the ABC News app with the agency Bilue and on a Queensland Police Service field app with Concentrix Catalyst; and built the consumer app and merchant point of sale at Liven. The details are on the <a href="/work/">work page</a>.</p>
     <h2>The studio</h2>
-    <p>Today the studio has ${liveStore} apps live on the App Store under Akos’s developer account, a web product in MeritValue, a macOS beta in Kumano, and open-source tools on npm, PyPI and GitHub. Support email for every app goes to <a href="mailto:${EMAIL}">${EMAIL}</a> and is answered by Akos.</p>
-    <p>The work runs with AI coding agents every day, which is why some of the products are tools for that way of working: <a href="/kumano/">Kumano</a> plans and reviews agent work in Claude Code, and the <a href="/open-source/">MCP servers</a> let an agent work with App Store Connect and App Store search data.</p>
+    <p>Today the studio has ${liveStore} apps live on the App Store under Akos’s developer account, a web product in MeritValue, and open-source tools on npm, PyPI and GitHub. Support email for every app goes to <a href="mailto:${EMAIL}">${EMAIL}</a> and is answered by Akos.</p>
+    <p>The work runs with AI coding agents every day, which is why some of the products are tools for that way of working: the <a href="/open-source/">MCP servers</a> let an agent work with App Store Connect and App Store search data.</p>
     <h2>Get in touch</h2>
     <p>For a project, write to <a href="mailto:${EMAIL}?subject=Project%20enquiry">${EMAIL}</a>. For help with an app, <a href="/apps/#support">pick it here</a>. Elsewhere: <a href="https://x.com/AkosKomuves">X</a>, <a href="https://github.com/akoskomuves">GitHub</a>, <a href="https://www.linkedin.com/company/tall-poppy-studio/">LinkedIn</a>.</p>
   </section>
@@ -359,8 +357,6 @@ export function aboutPage() {
 // ---------------------------------------------------------------- /now/
 export const NOW = [
   ['The studio’s websites', 'One support address, real screenshots, share cards and the footer badge across every product site, starting with this one.'],
-  ['Kumano', 'Features and hardening on the macOS beta: native permission prompts, conversation persistence and a single engine for chat and guided work.'],
-  ['Matchframe', 'The first weeks on the App Store after the 25 September launch.'],
   ['Gaiwan', 'Version 1.0 went live on the App Store on 10 October; work on 1.1 has started.'],
   ['WikiCatch, WikiHunt and NoteHunter', 'Growth work: App Store keywords, localisation and search ads.'],
 ];
@@ -378,7 +374,7 @@ export function nowPage() {
   return page({
     path: '/now/', current: '/now/',
     title: `Now: what Tall Poppy Studio is working on (${UPDATED_HUMAN})`,
-    description: 'What Akos Komuves and Tall Poppy Studio are working on right now: the studio websites, Kumano, Matchframe, Gaiwan and growth work on WikiCatch, WikiHunt and NoteHunter.',
+    description: 'What Akos Komuves and Tall Poppy Studio are working on right now: the studio websites, Gaiwan and growth work on WikiCatch, WikiHunt and NoteHunter.',
     og: '/og/now.png',
     ld: [ORG, breadcrumbs([['Home', '/'], ['Now', '/now/']])],
     body,
@@ -399,7 +395,7 @@ export function pressPage() {
   <section class="prose">
     <h2>Boilerplate</h2>
     <p><strong>Short:</strong> Tall Poppy Studio is an independent software studio in Budapest, run by Akos Komuves. It makes native apps and AI tooling.</p>
-    <p><strong>Long:</strong> Tall Poppy Studio is the independent software studio of Akos Komuves, a software engineer in Budapest, Hungary, with about ten years of shipping production software at companies including Tier, ABC News, Queensland Police Service and Liven. The studio publishes its own apps, among them WikiCatch, WikiHunt, NoteHunter, MeritValue, Kufu, Matchframe and Kumano, open-source MCP servers for App Store work, and builds software for clients.</p>
+    <p><strong>Long:</strong> Tall Poppy Studio is the independent software studio of Akos Komuves, a software engineer in Budapest, Hungary, with about ten years of shipping production software at companies including Tier, ABC News, Queensland Police Service and Liven. The studio publishes its own apps, among them WikiCatch, WikiHunt, NoteHunter, MeritValue, Kufu and Rubin, open-source MCP servers for App Store work, and builds software for clients.</p>
     <h2>Facts</h2>
     <dl class="facts">
       <dt>Name</dt><dd>Tall Poppy Studio (always three words, capitalised)</dd>
@@ -554,119 +550,3 @@ export function badgePage() {
   });
 }
 
-// ---------------------------------------------------------------- homepage
-export function homePage(stats) {
-  const by = Object.fromEntries(APPS.map((a) => [a.slug, a]));
-  const featured = ['wikicatch', 'notehunter', 'meritvalue', 'kufu', 'wikihunt', 'matchframe'].map((s) => by[s]);
-  const rest = APPS.filter((a) => !featured.includes(a) && !a.flagship && a.status !== 'archived');
-  const kumano = by.kumano;
-  const storeCount = APPS.filter((a) => a.appStoreId && !a.externalStore).length;
-  const asc = stats['appstoreconnect-mcp'] || {};
-
-  const fcard = (a) => {
-    const ext = /^https?:/.test(a.url);
-    return `<article class="card fcard reveal" data-slug="${a.slug}">
-  <div class="stage">${phone(a)}</div>
-  <div class="body">
-    <div class="card-top">${iconImg(a, 48)}<div><h3><a href="/${a.slug}/">${esc(a.name)}</a></h3></div></div>
-    ${chips(a)}
-    <p class="tag">${esc(a.tagline)}</p>
-    <p class="links">${ext ? `<a href="${esc(a.url)}">${esc(a.urlLabel)}</a>` : ''}${a.appStoreId ? `<a href="${esc(appStoreUrl(a.appStoreId, 'studio-home'))}">App Store</a>` : ''}<a href="${esc(supportHref(a))}">Support</a>${a.privacy ? `<a href="${esc(a.privacy)}">Privacy</a>` : ''}</p>
-  </div>
-</article>`;
-  };
-  const row = (a) => `<li><a class="row" href="/${a.slug}/">${iconImg(a, 40)}<span><span class="t">${esc(a.name)}</span><br><span class="d">${esc(a.tagline)}</span></span>${chips(a)}</a></li>`;
-
-  const proof = [
-    [String(storeCount), 'apps live on the App Store'],
-    ['6,000+', 'US companies valued nightly by MeritValue'],
-    ['0 → millions', 'users on Tier’s first iOS app, built from scratch'],
-    asc.downloads ? [asc.downloads.toLocaleString('en-US'), 'npm downloads of appstoreconnect-mcp in the last 30 days'] : null,
-  ].filter(Boolean);
-
-  const hero = `<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow accent reveal">Tall Poppy Studio · Budapest</p>
-      <h1 class="reveal">Native apps and AI tooling, built by one engineer.</h1>
-      <p class="lede reveal">Tall Poppy Studio is the independent software studio of Akos Komuves. It makes iPhone, Mac and web apps, open-source tools for building apps with AI agents, and software for clients.</p>
-      <div class="btns reveal" style="margin-top:2rem"><a class="btn btn-primary" href="/apps/">See the apps <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/work/">Work with me</a></div>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="phone p1">${by.meritvalue.shot ? `<img src="/img/shots/meritvalue.webp" alt="" width="480" height="1043" decoding="async">` : ''}</div>
-      <div class="phone p2"><img src="/img/shots/wikicatch.webp" alt="" width="480" height="1043" fetchpriority="high" decoding="async"></div>
-      <div class="phone p3"><img src="/img/shots/notehunter.webp" alt="" width="480" height="1043" decoding="async"></div>
-    </div>
-  </div>
-</section>`;
-
-  const body = `${hero}
-<section class="proof" aria-label="The studio in numbers">
-  <div class="wrap"><ul class="proof-list">${proof.map(([n, l]) => `<li class="reveal"><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></li>`).join('')}</ul>
-  <p class="updated" style="margin-top:.75rem">As of ${UPDATED_HUMAN}. Sources: App Store, meritvalue.com, npm.</p></div>
-</section>
-
-<section class="section" aria-labelledby="h-flagship">
-  <div class="wrap">
-    <div class="section-head"><h2 id="h-flagship">Flagship: Kumano</h2></div>
-    <div class="flagship reveal">
-      ${iconImg(kumano, 88)}
-      <div>
-        ${chips(kumano)}
-        <p class="lede" style="margin-top:.875rem;color:var(--ink)"><strong>Kumano is the product-management layer for agentic development.</strong> A team writes down what it wants; Kumano turns it into a committed spec and plan, runs Claude Code through it with a person at every gate, reviews each change and ships it in one click.</p>
-        <div class="btns" style="margin-top:1.25rem"><a class="btn btn-primary" href="https://kumano.app">Visit kumano.app <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/kumano/">About Kumano</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="h-apps">
-  <div class="wrap">
-    <div class="section-head"><h2 id="h-apps">Apps</h2><a class="more" href="/apps/">All apps →</a></div>
-    <div class="featured">${featured.map(fcard).join('\n')}</div>
-    <h3 class="eyebrow" style="margin:3rem 0 1rem">More from the studio</h3>
-    <ul class="list">${rest.map(row).join('')}</ul>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="h-work">
-  <div class="wrap">
-    <div class="section-head"><h2 id="h-work">Client work</h2><a class="more" href="/work/">Work with me →</a></div>
-    ${rowsHtml([[CLIENT_CASE.title, CLIENT_CASE.meta, CLIENT_CASE.body, CLIENT_CASE.scope]])}
-    <div class="prev reveal"><p class="eyebrow">Previously</p><ul>${PREVIOUSLY.map(([t]) => `<li>${esc(t)}</li>`).join('')}</ul></div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="h-oss">
-  <div class="wrap">
-    <div class="section-head"><h2 id="h-oss">Open source</h2><a class="more" href="/open-source/">All projects →</a></div>
-    <div class="grid">${OSS.slice(0, 3).map(ossCard).join('\n')}</div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="h-now">
-  <div class="wrap two-col">
-    <div class="reveal">
-      <div class="section-head"><h2 id="h-now">Now</h2></div>
-      <ul class="now-list">${NOW.slice(0, 3).map(([t, b]) => `<li><strong>${esc(t)}.</strong> ${esc(b)}</li>`).join('')}</ul>
-      <p class="small" style="margin-top:1rem"><a href="/now/">Everything I’m working on</a> · <span class="muted">updated ${UPDATED_HUMAN}</span></p>
-    </div>
-    <div class="reveal" id="support">
-      <div class="section-head"><h2>Need help with an app?</h2></div>
-      <p class="muted" style="margin-bottom:1rem">Pick it here. A person answers every email.</p>
-      <ul class="support-icons">${APPS.filter((a) => a.status !== 'archived').map((a) => `<li><a href="${esc(supportHref(a))}" title="${esc(a.name)} support">${iconImg(a, 44)}<span class="sr">${esc(a.name)} support</span></a></li>`).join('')}</ul>
-    </div>
-  </div>
-</section>`;
-
-  return page({
-    path: '/', current: '/',
-    title: 'Tall Poppy Studio — Akos Komuves, independent software studio',
-    description: 'Tall Poppy Studio is an independent software studio in Budapest run by Akos Komuves: native iOS and Mac apps, web products and AI tooling, including Kumano, WikiCatch, NoteHunter and MeritValue.',
-    og: '/og/home.png',
-    ogAlt: 'Tall Poppy Studio: native apps and AI tooling, by Akos Komuves',
-    ld: [ORG, PERSON, { '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: 'Tall Poppy Studio', publisher: { '@id': `${SITE}/#org` } }],
-    extraHead: '<link rel="preload" as="image" href="/img/shots/wikicatch.webp" type="image/webp">',
-    body,
-  });
-}
