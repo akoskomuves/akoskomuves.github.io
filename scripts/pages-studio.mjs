@@ -399,31 +399,29 @@ export function aboutPage(lang = 'en') {
 // ---------------------------------------------------------------- /contact/
 // The impresszum (Ekertv. 4. §). Fields still null in data.mjs show as
 // "⟨missing⟩" and are listed in LEGAL_MISSING, which build.mjs refuses to ship.
-export const LEGAL_MISSING = ['name', 'seat', 'regNo', 'registry', 'taxNo', 'vat'].filter((k) => !LEGAL[k])
+export const LEGAL_MISSING = ['name', 'seat', 'regNo', 'registry', 'taxNo'].filter((k) => !LEGAL[k])
   .concat(LEGAL.host.contact ? [] : ['host.contact']);
 
 function legalRows(lang) {
   const v = (x) => (x ? esc(x) : `<mark>⟨${L(lang, 'missing', 'kitöltendő')}⟩</mark>`);
   const rows = lang === 'hu' ? [
-    ['Szolgáltató', `${v(LEGAL.name)}, ${esc(LEGAL.form)}`],
+    ['Szolgáltató', `${v(LEGAL.name)} (${esc(LEGAL.form)}). A ${esc(LEGAL.brand)} ${v(LEGAL.name)} márkaneve.`],
     ['Székhely', v(LEGAL.seat)],
     ['E-mail', `<a href="mailto:${LEGAL.email}">${LEGAL.email}</a>`],
     ['Nyilvántartó hatóság', v(LEGAL.registry)],
     ['Nyilvántartási szám', v(LEGAL.regNo)],
     ['Adószám', v(LEGAL.taxNo)],
     ...(LEGAL.euTaxNo ? [['Közösségi adószám', esc(LEGAL.euTaxNo)]] : []),
-    ['Adózás', v(LEGAL.vat)],
-    ['Tárhelyszolgáltató', `${esc(LEGAL.host.name)}, ${esc(LEGAL.host.address)}; ${v(LEGAL.host.contact)}`],
+    ['Tárhelyszolgáltató', `${esc(LEGAL.host.name)}, ${esc(LEGAL.host.address)}; <a href="${esc(LEGAL.host.contact)}">${esc(LEGAL.host.contact.replace(/^https:\/\//, ''))}</a>`],
   ] : [
-    ['Provider', `${v(LEGAL.name)}, sole trader (${esc(LEGAL.form)})`],
+    ['Provider', `${v(LEGAL.name)}, a Hungarian sole trader (${esc(LEGAL.form)}). ${esc(LEGAL.brand)} is its trading name.`],
     ['Registered address', v(LEGAL.seat)],
     ['Email', `<a href="mailto:${LEGAL.email}">${LEGAL.email}</a>`],
     ['Registered with', v(LEGAL.registry)],
     ['Registration number', v(LEGAL.regNo)],
     ['Tax number', v(LEGAL.taxNo)],
     ...(LEGAL.euTaxNo ? [['EU VAT number', esc(LEGAL.euTaxNo)]] : []),
-    ['VAT status', v(LEGAL.vat)],
-    ['Hosting', `${esc(LEGAL.host.name)}, ${esc(LEGAL.host.address)}; ${v(LEGAL.host.contact)}`],
+    ['Hosting', `${esc(LEGAL.host.name)}, ${esc(LEGAL.host.address)}; <a href="${esc(LEGAL.host.contact)}">${esc(LEGAL.host.contact.replace(/^https:\/\//, ''))}</a>`],
   ];
   return `<dl class="facts">${rows.map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join('')}</dl>`;
 }

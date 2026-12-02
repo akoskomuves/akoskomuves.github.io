@@ -15,18 +15,25 @@ export const UPDATED = '2026-10-13';
 // commercial site. Values come from the EV register via the accountant;
 // null means "not confirmed yet" and the build refuses to publish the
 // legal section until every field is filled (see scripts/build.mjs).
-export const OWNER = { en: 'Akos Komuves', hu: null };
+export const OWNER = { en: 'Akos Komuves', hu: 'Kőműves Ákos' };
+// Confirmed by the accountant session 2026-12-02 from the NAV törzsadat
+// report of 2026-06-10. Tall Poppy Studio is a brand of the sole trader.
+// The VAT line is optional on an impresszum and is left off on purpose: it
+// would have to change the day the AAM status ends (2027 limit: 22M Ft).
+// Tax regime (átalányadó etc.) does not belong here either.
 export const LEGAL = {
-  name: null,            // name as in the EV register
+  name: 'Kőműves Ákos e.v.',  // as in the EV register, with the required e.v. suffix
   form: 'egyéni vállalkozó',
-  seat: null,            // székhely, full address
-  regNo: null,           // EV nyilvántartási szám
-  registry: null,        // the registering authority
-  taxNo: null,           // adószám
-  euTaxNo: null,         // közösségi adószám (optional)
-  vat: null,             // e.g. 'alanyi adómentes (AAM)'
+  brand: 'Tall Poppy Studio',
+  seat: '6750 Algyő, Tüskevár utca 13.',
+  regNo: '62399450',     // EV nyilvántartási szám
+  // Historical name, used on Akos's say-so 2026-12-02; check against the EV-register
+  // certificate (NAV Ügyfélportál → Vállalkozói Ügysegéd) and correct if it differs.
+  registry: 'Belügyminisztérium Nyilvántartások Vezetéséért Felelős Helyettes Államtitkárság (Egyéni Vállalkozók Nyilvántartása)',
+  taxNo: '92113073-1-26',
+  euTaxNo: 'HU92113073',
   email: 'akos@tallpoppystudio.com',
-  host: { name: 'GitHub, Inc.', address: '88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA', contact: null },
+  host: { name: 'GitHub, Inc.', address: '88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA', contact: 'https://support.github.com/contact' },
 };
 
 export const STATUS = {
