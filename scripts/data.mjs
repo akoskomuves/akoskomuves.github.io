@@ -10,6 +10,25 @@ export const EMAIL = 'akos@tallpoppystudio.com';
 export const PT = '120404971'; // App Store provider token, as in notehunter/campaign.js
 export const UPDATED = '2026-10-13';
 
+// The owner's name in each language (Hungarian puts the family name first)
+// and the impresszum data that Hungarian law (Ekertv. 4. §) requires on a
+// commercial site. Values come from the EV register via the accountant;
+// null means "not confirmed yet" and the build refuses to publish the
+// legal section until every field is filled (see scripts/build.mjs).
+export const OWNER = { en: 'Akos Komuves', hu: null };
+export const LEGAL = {
+  name: null,            // name as in the EV register
+  form: 'egyéni vállalkozó',
+  seat: null,            // székhely, full address
+  regNo: null,           // EV nyilvántartási szám
+  registry: null,        // the registering authority
+  taxNo: null,           // adószám
+  euTaxNo: null,         // közösségi adószám (optional)
+  vat: null,             // e.g. 'alanyi adómentes (AAM)'
+  email: 'akos@tallpoppystudio.com',
+  host: { name: 'GitHub, Inc.', address: '88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA', contact: null },
+};
+
 export const STATUS = {
   live: 'Live',
   beta: 'Beta',

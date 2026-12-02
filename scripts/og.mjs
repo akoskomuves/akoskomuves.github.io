@@ -52,6 +52,17 @@ export const CARDS = {
   now: () => page('What I’m working on now.', 'A dated note on the studio’s current focus.'),
   press: () => page('Press kit.', 'Boilerplate, the mark and app icons for Tall Poppy Studio.'),
   badge: () => page('A Tall Poppy Studio app.', 'A small footer badge for the studio’s product sites.'),
+  websites: () => page('Websites that load fast and rank.', 'Custom, search-ready websites for businesses and apps. No cookie banner, a fixed quote.'),
+  contact: () => page('Write to a person.', 'Websites, app projects and app support, plus the studio’s legal details.'),
+  // Hungarian pages (/hu/)
+  'hu-home': () => page('Natív appok, weboldalak és AI.', 'Független szoftverstúdió Budapesten.',
+    iconStrip(['wikicatch', 'notehunter', 'meritvalue', 'kufu', 'wikihunt', 'rubin', 'gaiwan'])),
+  'hu-apps': () => page('A stúdió összes appja.', 'iPhone, Mac, web és MCP: térképek, zene, pénzügy, edzés és fejlesztői eszközök.',
+    iconStrip(APPS.filter((a) => a.status !== 'archived').map((a) => a.slug).slice(0, 12))),
+  'hu-work': () => page('Ügyfélmunkák.', 'Mobilappok, webplatformok, weboldalak és AI-rendszerek csapatoknak.'),
+  'hu-websites': () => page('Weboldalkészítés.', 'Gyors, keresőkre felkészített weboldalak vállalkozásoknak. Sütisáv nélkül, fix árajánlattal.'),
+  'hu-about': () => page('Rólam és a stúdióról.', 'Tíz év éles szoftverfejlesztés, ma független stúdióként.'),
+  'hu-contact': () => page('Írj nekem.', 'Weboldal, app vagy támogatás ügyében, és a stúdió impresszuma.'),
 };
 for (const a of APPS) {
   if (a.hub === 'none') continue;

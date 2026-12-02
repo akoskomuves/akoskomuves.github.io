@@ -1,25 +1,34 @@
 // Static build for tallpoppystudio.com. No dependencies: `node scripts/build.mjs`.
 // Writes generated HTML/text into the repo; the output is committed and served
-// as-is by GitHub Pages. Hand-written pages (notehunter, gaiwan, tuuvi,
-// rubin legal pages, trip) are never touched except the sitemap entry.
+// as-is by GitHub Pages. Generic pieces (languages, hreflang, formatting, file
+// output) come from the vendored site kit in kit/ (see kit/README.md); this
+// folder holds only what is specific to this site. English lives at the root,
+// Hungarian under /hu/ (routes in scripts/site.mjs). Hand-written pages
+// (notehunter, gaiwan, tuuvi, rubin legal pages, trip) are never touched
+// except the sitemap entry.
+//
+// The Hungarian impresszum must be complete before publishing: the build
+// stops while any legal field in data.mjs is still null, unless run with
+// --draft (for local previews only; never commit a --draft build).
 // Re-render share cards with `node scripts/og.mjs` after changing names or
 // taglines, and QR codes with scripts/qr.mjs after changing App Store ids.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { APPS, OSS, SITE, UPDATED } from './data.mjs';
 import * as P from './pages.mjs';
 import * as W from './writing.mjs';
 import { head, wordmark } from './brand.mjs';
+import { files, sitemapXml } from '../kit/files.mjs';
+import { homePage } from './home.mjs';
+import { site } from './site.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const write = (rel, content) => {
-  const p = join(ROOT, rel);
-  mkdirSync(dirname(p), { recursive: true });
-  writeFileSync(p, content);
-  console.log('wrote', rel);
-};
-const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
+const BUILT = '2026-12-02'; // lastmod for the pages added with the Hungarian site
+if (P.LEGAL_MISSING.length && !process.argv.includes('--draft')) {
+  throw new Error(`Impresszum incomplete (${P.LEGAL_MISSING.join(', ')}): fill LEGAL in scripts/data.mjs, or pass --draft for a local preview`);
+}
+const { write, read } = files(ROOT);
 // ---- sitemap ---------------------------------------------------------------
 // Pages listed here are public and indexable. /trip/ and the notehunter
 // campaign redirects (/notehunter/go/*) are deliberately left out.
@@ -33,9 +42,7 @@ export const SITEMAP = [
 ];
 
 function buildSitemap(extra = []) {
-  const rows = SITEMAP.concat(extra).map(([loc, mod, pri]) =>
-    `  <url>\n    <loc>${SITE}${loc}</loc>\n    <lastmod>${mod}</lastmod>\n    <priority>${pri}</priority>\n  </url>`);
-  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join('\n')}\n</urlset>\n`);
+  write('sitemap.xml', sitemapXml(SITE, SITEMAP.concat(extra)));
 }
 
 // Download/star counts for /open-source/, fetched at build time. Optional:
@@ -74,13 +81,20 @@ for (const a of hubs) {
   }
   write(`${a.slug}/index.html`, P.hubPage(a));
 }
-write('apps/index.html', P.appsPage());
-write('work/index.html', P.workPage());
+write('apps/index.html', P.appsPage('en'));
+write('work/index.html', P.workPage('en'));
 const stats = await ossStats();
 write('open-source/index.html', P.ossPage(stats));
-// The homepage is hand-written (the original simple design, restored
-// 2026-10-15).
-write('about/index.html', P.aboutPage());
+// Pages in both languages (route keys in scripts/site.mjs).
+for (const lang of ['en', 'hu']) {
+  const at = (key) => site.path(key, lang).slice(1) + 'index.html';
+  write(at('home'), homePage(lang));
+  write(at('about'), P.aboutPage(lang));
+  write(at('websites'), P.websitesPage(lang));
+  write(at('contact'), P.contactPage(lang));
+  if (lang === 'hu') { write(at('apps'), P.appsPage(lang)); write(at('work'), P.workPage(lang)); }
+}
+site.report();
 write('now/index.html', P.nowPage());
 write('press/index.html', P.pressPage());
 write('404.html', P.notFoundPage());
@@ -98,7 +112,9 @@ write('press/tall-poppy-mark.svg', wordmark() + '\n');
 buildSitemap([
   ['/apps/', UPDATED, '0.9'],
   ...hubs.map((a) => [`/${a.slug}/`, UPDATED, '0.7']),
-  ['/work/', UPDATED, '0.8'], ['/open-source/', UPDATED, '0.7'], ['/about/', UPDATED, '0.8'],
+  ['/work/', UPDATED, '0.8'], ['/websites/', BUILT, '0.8'], ['/open-source/', UPDATED, '0.7'], ['/about/', UPDATED, '0.8'],
+  ['/contact/', BUILT, '0.5'],
+  ...['home', 'apps', 'work', 'websites', 'about', 'contact'].map((k) => [site.path(k, 'hu'), BUILT, k === 'home' ? '0.9' : '0.7']),
   ['/now/', UPDATED, '0.6'], ['/press/', UPDATED, '0.4'], ['/badge/', UPDATED, '0.3'],
   ...(W.POSTS.length ? [['/writing/', W.POSTS[0].date, '0.7']] : []), ...W.POSTS.map((p) => [`/writing/${p.slug}/`, p.date, '0.7']),
 ]);
