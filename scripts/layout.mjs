@@ -76,7 +76,7 @@ export function header(current) {
 export function footer() {
   const live = APPS.filter((a) => a.status !== 'archived' && a.hub !== 'none');
   const pick = (slugs) => slugs.map((s) => live.find((a) => a.slug === s)).filter(Boolean);
-  const appLinks = pick(['wikicatch', 'notehunter', 'meritvalue', 'kumano', 'kufu', 'wikihunt', 'matchframe'])
+  const appLinks = pick(['wikicatch', 'notehunter', 'meritvalue', 'kufu', 'wikihunt', 'rubin', 'gaiwan'])
     .map((a) => `<li><a href="/${a.slug}/">${esc(a.name)}</a></li>`).join('');
   const supportLinks = pick(['notehunter', 'wikicatch', 'wikihunt', 'meritvalue', 'kufu', 'gaiwan'])
     .map((a) => `<li><a href="${esc(supportHref(a))}">${esc(a.name)} support</a></li>`).join('');
