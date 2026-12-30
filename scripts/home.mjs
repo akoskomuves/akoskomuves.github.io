@@ -6,7 +6,7 @@ import { SITE, EMAIL } from './data.mjs';
 import { esc, jsonld, owner } from './layout.mjs';
 import { langHead } from '../kit/seo.mjs';
 import { site, t } from './site.mjs';
-import { PILLARS, CLIENT_CASE, PREVIOUSLY } from './pages-studio.mjs';
+import { PILLARS, CLIENT_CASES, PREVIOUSLY } from './pages-studio.mjs';
 import { HOME_CARDS } from './home-cards.mjs';
 import { APPS_HU, OSS_HU, KIND_HU } from './content-hu.mjs';
 import { THEME_BOOT, TOGGLE, SPRITE, SOCIAL, TOGGLE_JS } from './home-assets.mjs';
@@ -20,7 +20,6 @@ const COPY = {
     eyebrow: 'An independent software studio',
     subtitle: 'Mobile apps, web platforms, websites, AI systems. Built for the ones chasing extraordinary.',
     what: 'What we do', client: 'Client work', products: 'Products', previously: 'Previously', intro: 'Shipping with teams at —', about: 'About',
-    caseTail: ' In delivery, launching 2026, with the iOS app to follow.',
     bio: `Tall Poppy Studio is an independent software studio founded by <em>Akos Komuves</em>. Building custom software, AI systems, websites and native apps for teams and individuals.`,
     contact: `For project enquiries, <a href="mailto:${EMAIL}">${EMAIL}</a>.`,
     toggle: 'Toggle dark mode',
@@ -34,7 +33,6 @@ const COPY = {
     eyebrow: 'Független szoftverstúdió',
     subtitle: 'Mobilappok, webplatformok, weboldalak, AI-rendszerek. Azoknak, akik a rendkívülit keresik.',
     what: 'Szolgáltatások', client: 'Ügyfélmunka', products: 'Termékek', previously: 'Korábban', intro: 'Csapatok, amelyekkel dolgoztam —', about: 'Rólam',
-    caseTail: ' Fejlesztés alatt, 2026-os indulással; az iOS-app később érkezik.',
     bio: `A Tall Poppy Studio független szoftverstúdió, alapítója <em>${esc(owner('hu'))}</em>. Egyedi szoftvert, AI-rendszereket, weboldalakat és natív appokat készít csapatoknak és magánszemélyeknek.`,
     contact: `Projekttel kapcsolatban írj a <a href="mailto:${EMAIL}">${EMAIL}</a> címre. <a href="/hu/weboldal-keszites/">Weboldalkészítés</a> · <a href="/hu/kapcsolat/">Kapcsolat</a>`,
     toggle: 'Sötét mód be- és kikapcsolása',
@@ -84,7 +82,17 @@ export function homePage(lang = 'en') {
   const c = COPY[lang];
   const path = site.path('home', lang);
   const other = lang === 'hu' ? 'en' : 'hu';
-  const cc = CLIENT_CASE[lang];
+  const cases = CLIENT_CASES[lang].map((cc) => `
+                <div class="split-row">
+                    <div>
+                        <h3 class="split-title">${cc.url ? `<a href="${cc.url}" style="color: inherit; text-decoration: none;">${esc(cc.title)} <span class="arrow">→</span></a>` : esc(cc.title)}</h3>
+                        <p class="split-meta">${esc(cc.meta)}</p>
+                    </div>
+                    <div>
+                        <p class="split-body">${esc(cc.body)}</p>
+                        <p class="split-scope">${esc(cc.scope)}</p>
+                    </div>
+                </div>`).join('');
   const ld = [{
     '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Tall Poppy Studio', url: `${SITE}/`, logo: `${SITE}/logo.png`,
     description: 'An independent software studio in Budapest building native apps, web platforms, websites and AI tooling.',
@@ -179,16 +187,7 @@ ${indent(SPRITE, 4)}
                     <hr>
                 </div>
 
-                <div class="split-row">
-                    <div>
-                        <h3 class="split-title">${esc(cc.title)}</h3>
-                        <p class="split-meta">${esc(cc.meta)}</p>
-                    </div>
-                    <div>
-                        <p class="split-body">${esc(cc.body + c.caseTail)}</p>
-                        <p class="split-scope">${esc(cc.scope)}</p>
-                    </div>
-                </div>
+${cases}
             </section>
 
             <section class="work-section">

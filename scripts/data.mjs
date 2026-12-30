@@ -2,13 +2,13 @@
 // this into the homepage cards, /apps/, the per-app hub pages, llms.txt,
 // sitemap.xml and the JSON-LD. Edit here, then run `node scripts/build.mjs`.
 //
-// Status must be true on the day it is written. Checked 2026-10-13 against
+// Status must be true on the day it is written. Checked 2026-12-30 against
 // the public App Store lookup for developer 1478520249 and App Store Connect.
 
 export const SITE = 'https://tallpoppystudio.com';
 export const EMAIL = 'akos@tallpoppystudio.com';
 export const PT = '120404971'; // App Store provider token, as in notehunter/campaign.js
-export const UPDATED = '2026-10-13';
+export const UPDATED = '2026-12-30';
 
 // The owner's name in each language (Hungarian puts the family name first)
 // and the impresszum data that Hungarian law (Ekertv. 4. §) requires on a
@@ -44,8 +44,8 @@ export const STATUS = {
 };
 
 export const GROUPS = [
-  { id: 'outdoors', name: 'Outdoors maps', blurb: 'Maps for people who go outside to fish and hunt.' },
-  { id: 'learn', name: 'Learn & create', blurb: 'Music, sound, photos and video.' },
+  { id: 'outdoors', name: 'Outdoors', blurb: 'Maps and guides for people who fish, hunt and walk.' },
+  { id: 'learn', name: 'Learn & create', blurb: 'Driving tests, music, photos and video.' },
   { id: 'life', name: 'Health & everyday life', blurb: 'Training, tea, sun care and getting around.' },
   { id: 'money', name: 'Money & work', blurb: 'Valuing companies and recording inventions.' },
   { id: 'dev', name: 'Developer tools', blurb: 'Tools for building and growing apps, many of them open source.' },
@@ -74,6 +74,15 @@ export const APPS = [
     category: 'NavigationApplication',
   },
   {
+    slug: 'kumano', name: 'Kumano', group: 'outdoors', kind: 'Travel',
+    status: 'live', platforms: ['Web'], web: true,
+    tagline: 'A free day-by-day planner for walking the Kumano Kodo.',
+    desc: 'Plans the Nakahechi trail of the Kumano Kodo in Japan day by day: distances and climbs, villages to sleep in and when to book them, bus exits and GPX files, with the stories and customs along the way. In English, Japanese and Chinese.',
+    url: 'https://kumano.app', urlLabel: 'kumano.app', price: 'Free, on the web',
+    privacy: 'https://kumano.app/privacy',
+    category: 'TravelApplication',
+  },
+  {
     slug: 'notehunter', name: 'NoteHunter', group: 'learn', kind: 'Music',
     status: 'live', platforms: ['iOS', 'iPadOS', 'macOS'], featured: true,
     tagline: 'Ear training and music theory for iPhone, iPad and Mac.',
@@ -82,6 +91,17 @@ export const APPS = [
     support: '/notehunter/support/', privacy: '/notehunter/privacy/',
     shot: 'notehunter', shotAlt: 'NoteHunter ear training: a note plays and you pick its name',
     category: 'EducationalApplication', hub: 'existing',
+  },
+  {
+    slug: 'tanpalya', name: 'TanPálya', group: 'learn', kind: 'Driving',
+    status: 'live', platforms: ['iOS', 'Android'], featured: true,
+    tagline: 'Hungarian driving-test routes on a map, with GPS lesson tracking.',
+    desc: 'Every official category B exam route in 50 Hungarian test cities on a map, offline. Record a lesson with GPS and the app recognises which exam route you drove, so students and instructors can see what is left before the test. In Hungarian.',
+    url: 'https://tanpalya.com', urlLabel: 'tanpalya.com', appStoreId: '6791619018',
+    play: 'https://play.google.com/store/apps/details?id=com.akoskomuves.astroute',
+    support: 'https://tanpalya.com/tamogatas/', privacy: 'https://tanpalya.com/adatvedelem/', terms: 'https://tanpalya.com/aszf/',
+    shot: 'tanpalya', shotAlt: 'TanPálya’s map of the Szeged exam routes, 14 of 35 already driven',
+    category: 'EducationalApplication',
   },
   {
     slug: 'meritvalue', name: 'MeritValue', group: 'money', kind: 'Finance',
@@ -134,7 +154,7 @@ export const APPS = [
   },
   {
     slug: 'gaiwan', name: 'Gaiwan', group: 'life', kind: 'Food & drink',
-    status: 'live', platforms: ['iOS'],
+    status: 'live', platforms: ['iOS', 'watchOS'],
     tagline: 'A gongfu tea timer and journal for the tea you drink.',
     desc: 'What is in your tea cabinet, how each pot went and where the leaf came from. Data stays on the device, with no account.',
     url: '/gaiwan/', urlLabel: 'Gaiwan page', appStoreId: '6814422371',

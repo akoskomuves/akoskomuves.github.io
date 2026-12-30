@@ -33,9 +33,16 @@ export const PILLARS = {
   ],
 };
 
-export const CLIENT_CASE = {
-  en: { title: 'Spiff', meta: 'Sales-incentive platform', body: 'A sales-incentive platform, built end to end: a mobile app that reads invoices with on-device capture and AI extraction to credit reward points, the backend that runs the points, catalogue and redemption logic, and a web dashboard the client uses to run campaigns and watch performance.', scope: 'Android · iOS · Backend · Web dashboard · AI document extraction' },
-  hu: { title: 'Spiff', meta: 'Értékesítésösztönző platform', body: 'Értékesítésösztönző platform, a teljes megoldás egy kézben: mobilapp, amely az eszközön rögzíti és AI-jal dolgozza fel a számlákat, és jóváírja a pontokat; a backend, amely a pontokat, a katalógust és a beváltást kezeli; és a webes irányítópult, ahol az ügyfél kampányokat futtat és követi az eredményeket.', scope: 'Android · iOS · Backend · Webes irányítópult · AI dokumentumfeldolgozás' },
+// Client work, newest first. url (optional) links the live result.
+export const CLIENT_CASES = {
+  en: [
+    { title: 'Csillag Autósiskola', meta: 'Website · driving school in Szeged', url: 'https://www.csillagautosiskola.hu', body: 'A new website for a driving school in Szeged and Hódmezővásárhely: a page for every licence category, online enrolment, a choice of instructor and an itemised price calculator.', scope: 'Website · Design · Copy · Online enrolment · Price calculator' },
+    { title: 'Spiff', meta: 'Sales-incentive platform', body: 'A sales-incentive platform, built end to end: a mobile app that reads invoices with on-device capture and AI extraction to credit reward points, the backend that runs the points, catalogue and redemption logic, and a web dashboard the client uses to run campaigns and watch performance.', scope: 'Android · iOS · Backend · Web dashboard · AI document extraction' },
+  ],
+  hu: [
+    { title: 'Csillag Autósiskola', meta: 'Weboldal · autósiskola, Szeged', url: 'https://www.csillagautosiskola.hu', body: 'Új weboldal egy szegedi és hódmezővásárhelyi autósiskolának: minden jogosítványkategória saját oldallal, online beiratkozás, választható oktató és tételes árkalkulátor.', scope: 'Weboldal · Design · Szöveg · Online beiratkozás · Árkalkulátor' },
+    { title: 'Spiff', meta: 'Értékesítésösztönző platform', body: 'Értékesítésösztönző platform, a teljes megoldás egy kézben: mobilapp, amely az eszközön rögzíti és AI-jal dolgozza fel a számlákat, és jóváírja a pontokat; a backend, amely a pontokat, a katalógust és a beváltást kezeli; és a webes irányítópult, ahol az ügyfél kampányokat futtat és követi az eredményeket.', scope: 'Android · iOS · Backend · Webes irányítópult · AI dokumentumfeldolgozás' },
+  ],
 };
 
 export const PREVIOUSLY = {
@@ -55,6 +62,9 @@ export const PREVIOUSLY = {
 
 // Product sites the studio built and runs: references for the website offer.
 const SITES = [
+  ['csillagautosiskola.hu', 'https://www.csillagautosiskola.hu', { en: 'Client site for a driving school: licence pages, online enrolment and a price calculator', hu: 'Ügyféloldal egy autósiskolának: kategóriaoldalak, online beiratkozás és árkalkulátor' }],
+  ['tanpalya.com', 'https://tanpalya.com', { en: 'Hungarian app site for learner drivers and instructors', hu: 'Magyar appoldal tanulóvezetőknek és oktatóknak' }],
+  ['kumano.app', 'https://kumano.app', { en: 'A trail planner in English, Japanese and Chinese', hu: 'Túratervező angolul, japánul és kínaiul' }],
   ['wikicatch.app', 'https://wikicatch.app', { en: 'Fishing spot pages for thousands of waters, generated from data', hu: 'Horgászhely-oldalak több ezer vízhez, adatokból generálva' }],
   ['wikihunt.app', 'https://wikihunt.app', { en: 'State and hunting unit pages with maps and seasons', hu: 'Állami és vadászterületi oldalak térképpel és idényekkel' }],
   ['meritvalue.com', 'https://www.meritvalue.com', { en: 'Valuations for 6,000+ companies, rebuilt nightly', hu: 'Több mint 6000 cég értékelése, minden éjjel frissítve' }],
@@ -154,7 +164,7 @@ export function appsPage(lang = 'en') {
 // ---------------------------------------------------------------- /work/
 export function workPage(lang = 'en') {
   const hu = lang === 'hu';
-  const c = CLIENT_CASE[lang];
+  const cases = CLIENT_CASES[lang].map((c) => [c.title, c.meta, esc(c.body) + (c.url ? ` <a href="${c.url}">${esc(c.url.replace(/^https:\/\/(www\.)?/, ''))} <span aria-hidden="true">→</span></a>` : ''), c.scope]);
   const enquiry = mail(L(lang, 'Project enquiry', 'Projektmegkeresés'));
   const body = `<div class="wrap">
   <section class="page-hero">
@@ -171,8 +181,8 @@ export function workPage(lang = 'en') {
     ${rowsHtml(PILLARS[lang].map(([title, b], i) => [title, String(i + 1).padStart(2, '0'), b]))}
   </section>
   <section class="section" aria-labelledby="h-now">
-    <div class="section-head"><h2 id="h-now">${L(lang, 'Current client work', 'Jelenlegi ügyfélmunka')}</h2></div>
-    ${rowsHtml([[c.title, c.meta, esc(c.body), c.scope]])}
+    <div class="section-head"><h2 id="h-now">${L(lang, 'Recent client work', 'Friss ügyfélmunkák')}</h2></div>
+    ${rowsHtml(cases)}
   </section>
   <section class="section" aria-labelledby="h-prev">
     <div class="section-head"><h2 id="h-prev">${L(lang, 'Previously', 'Korábban')}</h2></div>
@@ -190,8 +200,8 @@ export function workPage(lang = 'en') {
     path: P('work', lang), lang, key: 'work', current: P('work', lang),
     title: L(lang, 'Client work: mobile apps, web platforms, websites, AI | Tall Poppy Studio', 'Ügyfélmunkák: mobilappok, webplatformok, weboldalak, AI | Tall Poppy Studio'),
     description: hu
-      ? 'A Tall Poppy Studio natív mobilappokat, webplatformokat, weboldalakat és éles AI-funkciókat készít csapatoknak. Jelenleg: Spiff, értékesítésösztönző platform. Korábban: Tier, ABC News, Queensland Police Service, Liven.'
-      : 'Tall Poppy Studio builds native mobile apps, web platforms, websites and production AI features for teams. Current work: Spiff, a sales-incentive platform. Previously: Tier, ABC News, Queensland Police Service, Liven.',
+      ? 'A Tall Poppy Studio natív mobilappokat, webplatformokat, weboldalakat és éles AI-funkciókat készít csapatoknak. Jelenleg: a Csillag Autósiskola weboldala és a Spiff értékesítésösztönző platform. Korábban: Tier, ABC News, Queensland Police Service, Liven.'
+      : 'Tall Poppy Studio builds native mobile apps, web platforms, websites and production AI features for teams. Current work: the Csillag Autósiskola website and Spiff, a sales-incentive platform. Previously: Tier, ABC News, Queensland Police Service, Liven.',
     og: hu ? '/og/hu-work.png' : '/og/work.png',
     ld: [ORG, PERSON, breadcrumbs([home(lang), [t(lang, 'nav.work'), P('work', lang)]])],
     body,
@@ -357,7 +367,7 @@ export function aboutPage(lang = 'en') {
     <h2>Rólam</h2>
     <p>Körülbelül tíz éve fejlesztek éles szoftvert, mikromobilitás, hírek, közbiztonság, vendéglátós fintech és fejlesztői eszközök területén. Én építettem a Tier első iOS-appját, és vittem az indulás előttől több millió felhasználóig; dolgoztam az ABC News appján a Bilue ügynökséggel és a Queensland Police Service terepappján a Concentrix Catalysttal; és én készítettem a Liven fogyasztói appját és kereskedői kasszáját. A részletek a <a href="/hu/munkak/">munkák oldalon</a> vannak.</p>
     <h2>A stúdió</h2>
-    <p>A stúdiónak ma ${liveStore} appja érhető el az App Store-ban, egy webes terméke a MeritValue, és vannak nyílt forráskódú eszközei az npm-en, a PyPI-on és a GitHubon. Minden app támogatási e-mailje a <a href="mailto:${EMAIL}">${EMAIL}</a> címre érkezik, és én válaszolok rájuk.</p>
+    <p>A stúdiónak ma ${liveStore} appja érhető el az App Store-ban, webes termékei a MeritValue és a Kumano, és vannak nyílt forráskódú eszközei az npm-en, a PyPI-on és a GitHubon. Minden app támogatási e-mailje a <a href="mailto:${EMAIL}">${EMAIL}</a> címre érkezik, és én válaszolok rájuk.</p>
     <p>Minden nap AI-kódolóügynökökkel dolgozom, ezért néhány termék is ezt a munkamódot segíti: az <a href="/open-source/" hreflang="en">MCP-szerverek</a> (angolul) az App Store Connecttel és az App Store keresési adataival kötik össze az ügynököt.</p>
     <p>Ügyfeleknek is dolgozom: mobilappokat, webplatformokat és <a href="/hu/weboldal-keszites/">weboldalakat</a> készítek.</p>
     <h2>Kapcsolat</h2>
@@ -366,7 +376,7 @@ export function aboutPage(lang = 'en') {
     <h2>Akos</h2>
     <p>Akos has spent about ten years shipping production software, across mobility, news, public safety, hospitality fintech and developer tools. He built the first iOS app at Tier and carried it from pre-launch to millions of users; worked on the ABC News app with the agency Bilue and on a Queensland Police Service field app with Concentrix Catalyst; and built the consumer app and merchant point of sale at Liven. The details are on the <a href="/work/">work page</a>.</p>
     <h2>The studio</h2>
-    <p>Today the studio has ${liveStore} apps live on the App Store under Akos’s developer account, a web product in MeritValue, and open-source tools on npm, PyPI and GitHub. Support email for every app goes to <a href="mailto:${EMAIL}">${EMAIL}</a> and is answered by Akos.</p>
+    <p>Today the studio has ${liveStore} apps live on the App Store under Akos’s developer account, web products in MeritValue and Kumano, and open-source tools on npm, PyPI and GitHub. Support email for every app goes to <a href="mailto:${EMAIL}">${EMAIL}</a> and is answered by Akos.</p>
     <p>The work runs with AI coding agents every day, which is why some of the products are tools for that way of working: the <a href="/open-source/">MCP servers</a> let an agent work with App Store Connect and App Store search data.</p>
     <p>The studio also builds for clients: mobile apps, web platforms and <a href="/websites/">websites</a>.</p>
     <h2>Get in touch</h2>

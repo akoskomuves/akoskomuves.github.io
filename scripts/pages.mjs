@@ -4,7 +4,7 @@ import { page, esc, abs, ORG, PERSON, breadcrumbs, supportHref } from './layout.
 import { t } from './site.mjs';
 import { KIND_HU, APPS_HU, OSS_HU } from './content-hu.mjs';
 import { rowsHtml } from './pages-studio.mjs';
-export { appsPage, workPage, websitesPage, aboutPage, contactPage, PREVIOUSLY, PILLARS, CLIENT_CASE, rowsHtml, LEGAL_MISSING } from './pages-studio.mjs';
+export { appsPage, workPage, websitesPage, aboutPage, contactPage, PREVIOUSLY, PILLARS, CLIENT_CASES, rowsHtml, LEGAL_MISSING } from './pages-studio.mjs';
 
 const UPDATED_HUMAN = new Date(UPDATED + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 export { UPDATED_HUMAN };
@@ -22,6 +22,8 @@ const WHAT = {
   gaiwan: 'a gongfu tea timer and tea journal for iPhone',
   tuuvi: 'a sun care app for families on iPhone',
   rubin: 'an iPhone camera app for open gate video and RAW photos',
+  tanpalya: 'a Hungarian driving-test app for iPhone and Android that shows the official exam routes on a map',
+  kumano: 'a free web planner for walking the Kumano Kodo pilgrimage trail in Japan',
   kranked: 'an App Store keyword tracker for iPhone',
   wikibubbles: 'a dive and snorkel site app for iPhone and Android',
 };
@@ -199,9 +201,11 @@ export function ossPage(stats) {
 
 // ---------------------------------------------------------------- /now/
 export const NOW = [
-  ['The studio’s websites', 'One support address, real screenshots, share cards and the footer badge across every product site, starting with this one.'],
-  ['Gaiwan', 'Version 1.0 went live on the App Store on 10 October; work on 1.1 has started.'],
-  ['WikiCatch, WikiHunt and NoteHunter', 'Growth work: App Store keywords, localisation and search ads.'],
+  ['TanPálya', 'The app for learner drivers in Hungary is live on the App Store and Google Play, with every official exam route in 50 cities. Next: a version for driving schools.'],
+  ['Websites for Hungarian businesses', 'The studio now builds websites too. The first, for Csillag Autósiskola in Szeged, is live; more are in progress.'],
+  ['Kumano', 'kumano.app is now a free planner for walking the Kumano Kodo, in English, Japanese and Chinese.'],
+  ['Kufu', 'A quality pass on the workout app: clearer journeys and screens, no new features.'],
+  ['NoteHunter, WikiCatch and WikiHunt', 'Growth work: App Store keywords, localisation and search ads.'],
 ];
 export function nowPage() {
   const body = `<div class="wrap narrow">
@@ -217,7 +221,7 @@ export function nowPage() {
   return page({
     path: '/now/', current: '/now/',
     title: `Now: what Tall Poppy Studio is working on (${UPDATED_HUMAN})`,
-    description: 'What Akos Komuves and Tall Poppy Studio are working on right now: the studio websites, Gaiwan and growth work on WikiCatch, WikiHunt and NoteHunter.',
+    description: 'What Akos Komuves and Tall Poppy Studio are working on right now: TanPálya, websites for Hungarian businesses, Kumano, a quality pass on Kufu and growth work on NoteHunter, WikiCatch and WikiHunt.',
     og: '/og/now.png',
     ld: [ORG, breadcrumbs([['Home', '/'], ['Now', '/now/']])],
     body,

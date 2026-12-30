@@ -43,7 +43,7 @@ const iconStrip = (slugs) => `<div class="icons">${slugs.map((s) => `<img src="f
 
 export const CARDS = {
   home: () => page('Native apps and AI tooling.', 'An independent software studio in Budapest, run by Akos Komuves.',
-    iconStrip(['wikicatch', 'notehunter', 'meritvalue', 'kufu', 'wikihunt', 'rubin', 'gaiwan'])),
+    iconStrip(['wikicatch', 'notehunter', 'tanpalya', 'meritvalue', 'kufu', 'wikihunt', 'rubin', 'kumano'])),
   apps: () => page('Every app from the studio.', 'iPhone, Mac, web and MCP: maps, music, money, training and developer tools.',
     iconStrip(APPS.filter((a) => a.status !== 'archived').map((a) => a.slug).slice(0, 12))),
   work: () => page('Client work.', 'Mobile apps, web platforms and AI systems, built end to end for teams.'),
@@ -56,7 +56,7 @@ export const CARDS = {
   contact: () => page('Write to a person.', 'Websites, app projects and app support, plus the studio’s legal details.'),
   // Hungarian pages (/hu/)
   'hu-home': () => page('Natív appok, weboldalak és AI.', 'Független szoftverstúdió Budapesten.',
-    iconStrip(['wikicatch', 'notehunter', 'meritvalue', 'kufu', 'wikihunt', 'rubin', 'gaiwan'])),
+    iconStrip(['wikicatch', 'notehunter', 'tanpalya', 'meritvalue', 'kufu', 'wikihunt', 'rubin', 'kumano'])),
   'hu-apps': () => page('A stúdió összes appja.', 'iPhone, Mac, web és MCP: térképek, zene, pénzügy, edzés és fejlesztői eszközök.',
     iconStrip(APPS.filter((a) => a.status !== 'archived').map((a) => a.slug).slice(0, 12))),
   'hu-work': () => page('Ügyfélmunkák.', 'Mobilappok, webplatformok, weboldalak és AI-rendszerek csapatoknak.'),
