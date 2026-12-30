@@ -92,7 +92,7 @@ export function header(current, lang = 'en', key) {
 export function footer(lang = 'en') {
   const live = APPS.filter((a) => a.status !== 'archived' && a.hub !== 'none');
   const pick = (slugs) => slugs.map((s) => live.find((a) => a.slug === s)).filter(Boolean);
-  const appLinks = pick(['wikicatch', 'notehunter', 'meritvalue', 'kufu', 'wikihunt', 'rubin', 'gaiwan'])
+  const appLinks = pick(['wikicatch', 'notehunter', 'tanpalya', 'meritvalue', 'kufu', 'wikihunt', 'rubin', 'kumano'])
     .map((a) => `<li><a href="/${a.slug}/"${lang === 'hu' ? ' hreflang="en"' : ''}>${esc(a.name)}</a></li>`).join('');
   const en = (label) => (lang === 'hu' ? `${esc(label)} <span class="muted">(${esc(t(lang, 'foot.english'))})</span>` : esc(label));
   const studio = lang === 'hu'

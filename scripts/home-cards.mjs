@@ -71,6 +71,16 @@ export const HOME_CARDS = [
     ]
   },
   {
+    slug: "tanpalya",
+    title: "TanPálya",
+    href: "https://tanpalya.com",
+    icon: "img/apps/tanpalya.webp",
+    chips: ["Driving", "iOS", "Android"],
+    desc: "Every official driving-test route in 50 Hungarian cities on a map. Record a lesson with GPS and see which exam routes are still left, as a student or an instructor.",
+    links: [["Visit tanpalya.com", "https://tanpalya.com"], ["App Store", "https://apps.apple.com/app/apple-store/id6791619018?pt=120404971&ct=studio-home&mt=8"], ["Google Play", "https://play.google.com/store/apps/details?id=com.akoskomuves.astroute"]],
+    legal: [["Support", "https://tanpalya.com/tamogatas/"], ["Privacy", "https://tanpalya.com/adatvedelem/"], ["Terms", "https://tanpalya.com/aszf/"]]
+  },
+  {
     slug: "meritvalue",
     title: "MeritValue",
     href: "https://www.meritvalue.com",
@@ -137,6 +147,16 @@ export const HOME_CARDS = [
         "https://wikihunt.app/privacy"
       ]
     ]
+  },
+  {
+    slug: "kumano",
+    title: "Kumano",
+    href: "https://kumano.app",
+    icon: "img/apps/kumano.webp",
+    chips: ["Travel", "Web"],
+    desc: "A free day-by-day planner for the Kumano Kodo trail in Japan: distances and climbs, villages to sleep in and when to book, bus exits and GPX files. In English, Japanese and Chinese.",
+    links: [["Visit kumano.app", "https://kumano.app"]],
+    legal: [["Privacy", "https://kumano.app/privacy"]]
   },
   {
     slug: "kufu",

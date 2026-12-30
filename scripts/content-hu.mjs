@@ -5,6 +5,7 @@
 export const KIND_HU = {
   'Outdoors maps': 'Térképek a szabadba',
   'Music': 'Zene',
+  'Driving': 'Jogosítvány',
   'Finance': 'Pénzügy',
   'Health & fitness': 'Egészség és fitnesz',
   'Productivity': 'Hatékonyság',
@@ -18,8 +19,8 @@ export const KIND_HU = {
 };
 
 export const GROUPS_HU = {
-  outdoors: { name: 'Térképek a szabadba', blurb: 'Térképek horgászoknak és vadászoknak.' },
-  learn: { name: 'Tanulás és alkotás', blurb: 'Zene, hang, fotó és videó.' },
+  outdoors: { name: 'A szabadban', blurb: 'Térképek és útitervek horgászoknak, vadászoknak és túrázóknak.' },
+  learn: { name: 'Tanulás és alkotás', blurb: 'Vezetési vizsga, zene, fotó és videó.' },
   life: { name: 'Egészség és hétköznapok', blurb: 'Edzés, tea, napvédelem és közlekedés.' },
   money: { name: 'Pénz és munka', blurb: 'Cégértékelés és találmányok rögzítése.' },
   dev: { name: 'Fejlesztői eszközök', blurb: 'Eszközök appok fejlesztéséhez és növekedéséhez, sok közülük nyílt forráskódú.' },
@@ -34,6 +35,14 @@ export const APPS_HU = {
   wikihunt: {
     tagline: 'GPS vadásztérképek földhasználati határokkal, széllel és vadászati előrejelzéssel.',
     desc: 'Vadásztérképek köz- és magánterületi határokkal, domborzati rétegekkel, szél- és vadmozgás-előrejelzéssel. Jelöld a lesállásokat, csapásokat és kamerákat, tervezd a vadászatot, és naplózd a terítéket.',
+  },
+  kumano: {
+    tagline: 'Ingyenes, napról napra haladó útiterv a Kumano Kodóhoz.',
+    desc: 'Napokra bontva tervezi meg a japán Kumano Kodo Nakahechi útvonalát: távolságok és szintemelkedés, falvak, ahol aludni lehet, és mikor érdemes foglalni, buszos kiszállási pontok és GPX-fájlok, az út menti történetekkel és szokásokkal. Angolul, japánul és kínaiul.',
+  },
+  tanpalya: {
+    tagline: 'Forgalmi vizsgaútvonalak térképen, GPS-es gyakorlásrögzítéssel.',
+    desc: 'Mind a hivatalos B kategóriás vizsgaútvonal 50 vizsgavárosban, térképen, offline is. Rögzítsd GPS-szel az órát, és az app felismeri, melyik vizsgaútvonalat jártad be, így tanuló és oktató is látja, mi van még hátra a vizsgáig.',
   },
   notehunter: {
     tagline: 'Hallásfejlesztés és zeneelmélet iPhone-ra, iPadre és Macre.',
